@@ -17,7 +17,7 @@ The public URL is emitted in each workflow run after CloudFront deployment. A cu
 
 ## Refreshing dashboard data
 
-The live site uses the checked-in aggregate files in `dashboard/data/`; it does not publish the local DuckDB database. To refresh them locally, run `work/export_dashboard_data.py` against the project database. The exporter applies `work/create_capstone_dashboard_views.sql` first.
+The live site uses the checked-in aggregate files in `dashboard/data/`; it does not publish the local DuckDB database. To refresh them locally, set `CAPSTONE_DATABASE` to the path of your local DuckDB file, then run `work/export_dashboard_data.py`. The exporter applies `work/create_capstone_dashboard_views.sql` first. For the Ambev import script, set `CAPSTONE_DATABASE` and `AMBEV_SOURCE_DIR` to local paths before running it. These paths are read from environment variables and are not stored in the repository.
 
 Section 3 uses aggregated conditional profiles keyed by year, cohort, region, breakdown dimension, and breakdown value. Selecting a bar shows filter-aware victim, probable-perpetrator, age, schooling, and relationship insights without publishing row-level SINAN records. Probable-perpetrator age is not available in the supplied SINAN schema and is therefore not estimated.
 
