@@ -1,7 +1,9 @@
 import duckdb
 
+from local_paths import database_path
+
 connection = duckdb.connect(
-    r"C:\Users\jessi\iCloudDrive\Master - MBA\2026_T2_DATA6000\Python-analyses\banco_disque100.duckdb",
+    database_path(),
     read_only=True,
 )
 for query in [

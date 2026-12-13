@@ -1,14 +1,13 @@
 from datetime import date
 from pathlib import Path
-import sys
 
-sys.path.insert(0, r"C:\Users\jessi\Documents\Codex\2026-08-24\let\work\duckdb-client-2")
+from local_paths import database_path, required_path
 import duckdb
 import openpyxl
 
 
-DB_PATH = Path(r"C:\Users\jessi\iCloudDrive\Master - MBA\2026_T2_DATA6000\Python-analyses\banco_disque100.duckdb")
-AMBEV_DIR = Path(r"C:\Users\jessi\iCloudDrive\Master - MBA\2026_T2_DATA6000\Ambev")
+DB_PATH = database_path()
+AMBEV_DIR = required_path("AMBEV_SOURCE_DIR")
 
 SOURCE_PERIODS = [
     (2024, 1), (2024, 2), (2024, 3), (2024, 4),

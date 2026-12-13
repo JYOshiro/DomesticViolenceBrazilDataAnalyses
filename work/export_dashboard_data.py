@@ -1,20 +1,16 @@
 import json
 import math
 import csv
-import os
 from pathlib import Path
 
 import duckdb
 
+from local_paths import database_path
+
 WORK_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = WORK_DIR.parent
 COURSE_DIR = WORK_DIR.parents[2]
-DATABASE = Path(
-    os.environ.get(
-        "CAPSTONE_DATABASE",
-        r"C:\Users\jessi\iCloudDrive\Master - MBA\2026_T2_DATA6000\Python-analyses\banco_disque100.duckdb",
-    )
-)
+DATABASE = database_path()
 VIEWS_SQL = WORK_DIR / "create_capstone_dashboard_views.sql"
 OUTPUT = PROJECT_DIR / "dashboard" / "data" / "dashboard-data.json"
 SCRIPT_OUTPUT = PROJECT_DIR / "dashboard" / "data" / "dashboard-data.js"
